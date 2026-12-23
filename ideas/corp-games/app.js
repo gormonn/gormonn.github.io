@@ -1,4 +1,4 @@
-import { games, formats } from './games.js?v=3';
+import { games, formats } from './games.js?v=4';
 
 const $ = selector => document.querySelector(selector);
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="icons.svg#${name}"/></svg>`;
