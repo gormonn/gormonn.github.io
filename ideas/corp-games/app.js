@@ -1,4 +1,4 @@
-import { games, formats } from './games.js?v=2';
+import { games, formats } from './games.js?v=3';
 
 const $ = selector => document.querySelector(selector);
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="icons.svg#${name}"/></svg>`;
@@ -20,6 +20,9 @@ const descriptions = {
     'Серия видеогенераций',
   ],
 };
+const pickRanks = new Map(
+  games.filter(game => game.authorPick).map((game, index) => [game.id, index + 1])
+);
 const storageKey = 'corp-games:marks:v1';
 const filters = { difficulty: new Set(), cost: new Set(), types: new Set() };
 let view = 'all';
@@ -70,6 +73,7 @@ function tag(type) {
 
 function row(game) {
   const { id, title, description, types, difficulty, cost, twist } = game;
+  const rank = pickRanks.get(id);
   const liked = favorites.has(id);
   const mark = liked ? 'Убрать из избранного' : 'В избранное';
   const actions = view === 'trash'
@@ -82,7 +86,7 @@ function row(game) {
       <div>
         <div class="game-title">
           <h2>${title}</h2>
-          ${game.authorPick ? '<span class="author-pick">Мой выбор</span>' : ''}
+          ${rank ? `<span class="author-pick">Мой выбор #${rank}</span>` : ''}
         </div>
         <p>${description}</p>
         ${twist ? `<details class="twist"><summary>Со шпионом ${icon('down')}</summary><p>${twist}</p></details>` : ''}
