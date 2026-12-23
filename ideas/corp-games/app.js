@@ -1,4 +1,4 @@
-import { games, formats } from './games.js';
+import { games, formats } from './games.js?v=2';
 
 const $ = selector => document.querySelector(selector);
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="icons.svg#${name}"/></svg>`;
@@ -80,7 +80,11 @@ function row(game) {
     <td class="game">
       <svg class="drawing" aria-hidden="true" viewBox="0 0 64 64"><use href="drawings.svg#${id}"/></svg>
       <div>
-        <h2>${title}</h2><p>${description}</p>
+        <div class="game-title">
+          <h2>${title}</h2>
+          ${game.authorPick ? '<span class="author-pick">Мой выбор</span>' : ''}
+        </div>
+        <p>${description}</p>
         ${twist ? `<details class="twist"><summary>Со шпионом ${icon('down')}</summary><p>${twist}</p></details>` : ''}
       </div>
     </td>

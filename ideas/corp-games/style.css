@@ -139,7 +139,22 @@ td { padding-block: 21px; border-top: 1px solid #e8e7e2 }
   stroke-linejoin: round;
   fill: #fff;
 }
-.game h2 { font-size: 18px; font-weight: 650; letter-spacing: -.03em; line-height: 1.24; margin-bottom: 5px }
+.game-title { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin-bottom: 5px }
+.game h2 { font-size: 18px; font-weight: 650; letter-spacing: -.03em; line-height: 1.24 }
+.author-pick {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  color: #374c0b;
+  background: #e8f9b9;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.author-pick::before { content: '★'; font-size: 11px }
 .game p { color: #62625d; font-size: 14px; letter-spacing: -.01em; line-height: 1.47; text-wrap: pretty }
 .twist { margin-top: 5px; font-size: 13px }
 .twist summary { color: #7144b3; font-weight: 500; width: fit-content; gap: 3px }
@@ -288,8 +303,9 @@ dialog h3 { font-size: 18px; letter-spacing: -.025em; margin: 22px 0 3px }
   tr + tr { border-top: 1px solid var(--line) }
   td { display: block; padding: 0; border: 0 }
   .game { display: contents }
-  .game div { display: contents }
-  .game h2 { grid-column: 1 / 4; grid-row: 1; align-self: center; padding: 0 82px 0 55px; margin: 0; font-size: 18px }
+  .game > div { display: contents }
+  .game-title { grid-column: 1 / 4; grid-row: 1; align-self: center; padding: 0 82px 0 55px; margin: 0 }
+  .game h2 { font-size: 18px }
   .drawing { width: 45px; height: 45px; position: static; transform: none; grid-column: 1; grid-row: 1; align-self: center }
   .game p, .twist { grid-column: 1 / 4; margin: -4px 0 0 }
   .twist p { margin-top: 5px }
@@ -345,7 +361,8 @@ dialog h3 { font-size: 18px; letter-spacing: -.025em; margin: 22px 0 3px }
   #views button, .filter summary { font-size: 11.5px; gap: 3px; padding-inline: 4px }
   #filters, #views { gap: 3px }
   tr { padding: 13px; column-gap: 8px }
-  .game h2 { padding: 0 74px 0 42px; font-size: 16px }
+  .game-title { padding: 0 74px 0 42px }
+  .game h2 { font-size: 16px }
   .drawing { width: 36px }
   .tag { padding: 5px 6px; gap: 3px }
   .top .primary .icon { display: none }
