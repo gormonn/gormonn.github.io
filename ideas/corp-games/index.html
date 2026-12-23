@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <title>Игры с ИИ для команды · Перерыв</title>
+  <meta name="description" content="Идеи для перерыва с коллегами. Выбирайте игры по сложности, затратам и формату, собирайте избранное и делитесь подборкой.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div class="brand"><img src="logo.svg" width="39" height="39" alt="">Перерыв</div>
+      <button id="info" class="button plain" aria-label="Как читать баллы">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#info"/></svg><span>Как читать баллы</span>
+      </button>
+      <button id="export" class="button primary">
+        <svg class="icon" aria-hidden="true"><use href="icons.svg#export"/></svg>Экспорт правок<b hidden></b>
+      </button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <h1>Игры <span>с ИИ<svg viewBox="0 0 204 17" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13Q85-2 200 7M103 11q42-3 82 1"/></svg></span></h1>
+        <p>Придумываем по отдельности. Смеёмся вместе.</p>
+      </div>
+      <img src="break.svg" alt="" width="448" height="192">
+    </section>
+    <noscript>Чтобы открыть каталог и выбрать игры, включите JavaScript в браузере.</noscript>
+    <p id="storage-warning" role="alert" hidden>Браузер не сохраняет отметки. Экспортируйте правки перед закрытием страницы.</p>
+    <div class="toolbar">
+      <div id="views" role="group" aria-label="Разделы каталога"></div>
+      <div id="filters" role="group" aria-label="Фильтры"></div>
+    </div>
+    <div id="selection" hidden>
+      <span id="matches"></span>
+      <div id="chips"></div>
+      <button type="button" class="reset">Сбросить фильтры</button>
+    </div>
+    <div class="sheet">
+      <table aria-label="Игры для команды">
+        <thead>
+          <tr>
+            <th scope="col" id="title"></th>
+            <th scope="col" id="type">Результат</th>
+            <th scope="col" id="difficulty"></th>
+            <th scope="col" id="cost"></th>
+            <th scope="col" id="actions"><span class="sr">Действия</span></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="empty" hidden>
+        <h2></h2>
+        <p></p>
+        <button class="button secondary"></button>
+      </div>
+    </div>
+    <footer>
+      <span id="results" role="status"></span>
+      <span>Ваши отметки видны только в этом браузере.</span>
+    </footer>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-head">
+      <h2 id="guide-title">Как читать баллы</h2>
+      <button class="close circle" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="icons.svg#cross"/></svg></button>
+    </div>
+    <p>Оценки на один раунд для восьми человек. Берём первый результат каждой генерации.</p>
+    <h3>Сложность</h3>
+    <p>Сколько усилий уйдёт на подготовку, проведение и сборку общего результата.</p>
+    <div id="difficulty-guide"></div>
+    <h3>Стоимость</h3>
+    <p>Примерный расход на ИИ за всю команду. Цена зависит от сервиса и подписки.</p>
+    <div id="cost-guide"></div>
+  </dialog>
+  <dialog id="sharing" aria-labelledby="sharing-title">
+    <div class="dialog-head">
+      <h2 id="sharing-title">Экспорт правок</h2>
+      <button class="close circle" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="icons.svg#cross"/></svg></button>
+    </div>
+    <p>Передайте промпт или файл в чат для обновления таблицы. В экспорт попадут все отметки, даже скрытые фильтрами.</p>
+    <div id="format" role="group" aria-label="Формат экспорта">
+      <button data-format="prompt" aria-pressed="true">Промпт</button>
+      <button data-format="json" aria-pressed="false">JSON</button>
+    </div>
+    <textarea id="preview" aria-label="Предпросмотр экспорта" readonly spellcheck="false"></textarea>
+    <div class="buttons">
+      <button class="button secondary" id="download"><svg class="icon" aria-hidden="true"><use href="icons.svg#download"/></svg>Скачать JSON</button>
+      <button class="button primary" id="copy"></button>
+    </div>
+    <span id="copy-result" role="status"></span>
+  </dialog>
+  <div id="toast" hidden>
+    <span role="status"></span>
+    <button id="undo">Отменить</button>
+  </div>
+</body>
+</html>
