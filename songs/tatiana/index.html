@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b33">
+  <meta name="robots" content="noindex">
+  <title>Тихий уют — gormonn</title>
+  <meta name="description" content="Татьяне. С грядущим — пусть в сердце твоём останется тихий уют.">
+  <meta property="og:type" content="music.song">
+  <meta property="og:title" content="Тихий уют — gormonn">
+  <meta property="og:description" content="Татьяне. С грядущим — пусть в сердце твоём останется тихий уют.">
+  <meta property="og:url" content="https://gormonn.github.io/songs/tatiana/">
+  <meta property="og:image" content="https://gormonn.github.io/songs/tatiana/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="1200">
+  <meta property="og:audio" content="https://gormonn.github.io/songs/tatiana/tihiy-uyut.mp3">
+  <meta property="og:audio:type" content="audio/mpeg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="cover.jpg">
+  <link rel="apple-touch-icon" href="cover.jpg">
+  <link rel="stylesheet" href="song.css">
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="dedication">
+        <span>Татьяне</span>
+        <svg viewBox="0 0 124 48" fill="none" aria-hidden="true">
+          <path d="M2 32C21 40 56 41 61 24C65 9 40 12 45 26S80 38 98 18" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5" stroke-linecap="round"/>
+          <path d="M98 11 122 2 113 26 108 16 98 11Z" fill="currentColor"/>
+          <path d="m108 16 10-10" stroke="#1b2840" stroke-width="1.4"/>
+        </svg>
+      </div>
+      <div class="actions">
+        <a href="tihiy-uyut.mp3" download="gormonn — Тихий уют.mp3" aria-label="Скачать MP3" title="Скачать MP3">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+          </svg>
+          <span>Скачать MP3</span>
+        </a>
+        <button id="share" type="button" aria-label="Поделиться" title="Поделиться" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+            <path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="track" aria-labelledby="title">
+        <a id="cover" href="cover.jpg" aria-label="Рассмотреть обложку">
+          <img src="cover.jpg" width="1200" height="1200" alt="Крыло самолёта над облаками в лучах заката" fetchpriority="high">
+        </a>
+        <div class="title">
+          <h1 id="title">Тихий уют</h1>
+          <p>gormonn</p>
+        </div>
+      </section>
+
+      <section class="player" aria-label="Проигрыватель">
+        <audio id="audio" controls preload="metadata" src="tihiy-uyut.mp3"></audio>
+        <div id="controls" hidden>
+          <input type="range" id="progress" aria-label="Позиция в песне" min="0" max="195.024" step="any" value="0">
+          <div class="times"><span id="current">0:00</span><span id="duration">3:15</span></div>
+          <div class="transport">
+            <button type="button" id="repeat" aria-label="Повторять песню" aria-pressed="false" title="Повторять песню">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m14 2 3 3-3 3M17 5H7a4 4 0 0 0-4 4v3m7 10-3-3 3-3M7 19h10a4 4 0 0 0 4-4v-3"/>
+              </svg>
+            </button>
+            <button type="button" id="back" class="skip" aria-label="Назад на 10 секунд" title="Назад на 10 секунд">
+              <svg viewBox="0 0 28 28" aria-hidden="true">
+                <path d="m10 1.5-4 4 4 4M6.5 5.5H15a10 10 0 1 1-10 8.3"/>
+                <text x="14.8" y="19.3">10</text>
+              </svg>
+            </button>
+            <button type="button" id="play" aria-label="Слушать" title="Слушать">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path class="triangle" d="M6 4.65Q6 2.45 8 3.6L21 11Q22.7 12 21 13L8 20.4Q6 21.55 6 19.35Z"/>
+                <path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/>
+              </svg>
+            </button>
+            <button type="button" id="forward" class="skip" aria-label="Вперёд на 10 секунд" title="Вперёд на 10 секунд">
+              <svg viewBox="0 0 28 28" aria-hidden="true">
+                <path transform="translate(28 0) scale(-1 1)" d="m10 1.5-4 4 4 4M6.5 5.5H15a10 10 0 1 1-10 8.3"/>
+                <text x="13.2" y="19.3">10</text>
+              </svg>
+            </button>
+            <button type="button" id="sound" aria-label="Выключить звук" title="Выключить звук">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 9h4l5-5v16l-5-5H3z"/>
+                <path class="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+                <path class="cross" d="m16 9 6 6m-6 0 6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="lyrics" aria-labelledby="lyrics-title">
+        <div class="lyrics-head">
+          <h2 id="lyrics-title">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 10v4M7 6v12M12 3v18M17 7v10M22 10v4"/>
+            </svg>
+            Текст песни
+          </h2>
+          <button type="button" id="follow" role="switch" aria-checked="true" hidden>
+            Автопрокрутка <span aria-hidden="true"></span>
+          </button>
+        </div>
+        <div id="scroll" tabindex="0" role="region" aria-label="Строки песни">
+          <div id="lines">
+            <div class="stanza">
+              <p data-times="15819 16595 17088 17885" data-end="18365">Прости, когда мысли мои</p>
+              <p data-times="19915 21107 21791" data-end="22271">Забежали немного вперёд.</p>
+              <p data-times="24093 24272 24996 25358 25697 25886" data-end="26300">В дороге изо дня в день</p>
+              <p data-times="27702 28425 28902 29114 29866" data-end="30550">Теплел мир от наших бесед.</p>
+            </div>
+            <div class="stanza">
+              <p data-times="31661 31881 32907 33164 34119" data-end="34720">Я знаю: у каждого свой</p>
+              <p data-times="35725 36843 37548 37717" data-end="38593">Простор, тишина и маршрут.</p>
+              <p data-times="40217 40619 40942 41721 41968" data-end="42504">Пусть эти слова без труда</p>
+              <p data-times="44117 44473 45489 45803" data-end="46202">Ничего лишнего не ждут.</p>
+            </div>
+            <div class="stanza">
+              <p data-times="47742 47995 48571 49368 49957" data-end="50466">Пусть праздник пройдёт без тревог,</p>
+              <p data-times="51752 51948 52611 52802 53963" data-end="54841">Без спешки и лишних вопросов.</p>
+              <p data-times="55790 56006 56539 57118 57745 58108 58165" data-end="58766">Я рад просто быть рядом с тобой,</p>
+              <p data-times="59815 60209 61366 61967" data-end="64064">Без обещаний и ожиданий.</p>
+              <p data-times="64064 64412 65124 65905" data-end="66661">Лети, куда путь поведёт,</p>
+              <p data-times="67891 68193 68689 69968" data-end="70496">Пусть добрым окажется шаг.</p>
+              <p data-times="71773 71878 72927 73343 73412 74174" data-end="74772">С грядущим — пусть в сердце твоём</p>
+              <p data-times="76591 77530 78353" data-end="78821">Останется тихий уют.</p>
+            </div>
+            <div class="stanza">
+              <p data-times="81076 81656 81960 82446 82840" data-end="83413">Китай уже ждёт за окном,</p>
+              <p data-times="85055 85251 85720 85897 86561" data-end="87399">А здесь по стеклу — холодок.</p>
+              <p data-times="89061 89795 90383 91009" data-end="91773">Мелькнула мысль: ехать следом —</p>
+              <p data-times="91913 92350 93374 94279 94685 94685" data-end="95222">Но я отпустил её в срок.</p>
+            </div>
+            <div class="stanza">
+              <p data-times="96214 96394 97315 98279" data-end="98759">Не надо ответов сейчас,</p>
+              <p data-times="100245 100436 101202 102123" data-end="102603">Не нужно планов вперёд.</p>
+              <p data-times="104220 104426 104923 105548" data-end="106420">Пусть между нами останется</p>
+              <p data-times="108443 108980 109710 110582" data-end="111124">Тепло тихих, честных бесед.</p>
+            </div>
+            <div class="stanza">
+              <p data-times="112295 112541 113116 113914 114436" data-end="114897">Пусть праздник пройдёт без тревог,</p>
+              <p data-times="116313 116516 117186 117359 118449" data-end="119390">Без спешки и лишних вопросов.</p>
+              <p data-times="120364 120573 121083 121674 122306 122662 122718" data-end="123333">Я рад просто быть рядом с тобой,</p>
+              <p data-times="124373 124773 125938 126531" data-end="128280">Без обещаний и ожиданий.</p>
+              <p data-times="128557 128954 129700 130455" data-end="131269">Лети, куда путь поведёт,</p>
+              <p data-times="132459 132709 133244 134607" data-end="135198">Пусть добрым окажется шаг.</p>
+              <p data-times="136373 136486 137564 137894 137972 138742" data-end="139344">С грядущим — пусть в сердце твоём</p>
+              <p data-times="141068 142097 142927" data-end="143408">Останется тихий уют.</p>
+            </div>
+            <div class="stanza">
+              <p data-times="144841 147348 147992 148949" data-end="149924">Прости, если слишком близко</p>
+              <p data-times="152852 154301 156319 156566 157005" data-end="158177">Подошёл я в эту зиму.</p>
+              <p data-times="160852 161371 162324 163364 164766" data-end="165934">Пусть праздник будет лёгким, светлым,</p>
+              <p data-times="168685 168795 169151 172800 173092" data-end="173651">А всё хорошее — в тебе.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <dialog id="art" aria-label="Обложка песни">
+    <form method="dialog">
+      <button aria-label="Закрыть обложку"><img src="cover.jpg" alt="Крыло самолёта на закате"></button>
+    </form>
+  </dialog>
+  <div id="notice" role="status"></div>
+</body>
+</html>
