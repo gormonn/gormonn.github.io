@@ -48,7 +48,7 @@ function seek(seconds) {
 
 const verses = Array.from(lines.querySelectorAll('p'), row => {
   const starts = row.dataset.times.split(' ').map(Number);
-  const struck = row.querySelector('s');
+  const emphasis = row.querySelector('em');
   const button = document.createElement('button');
   button.type = 'button';
   const cues = [];
@@ -59,7 +59,7 @@ const verses = Array.from(lines.querySelectorAll('p'), row => {
       continue;
     }
     const span = document.createElement('span');
-    if (struck?.textContent === token) span.append(struck);
+    if (emphasis?.textContent === token) span.append(emphasis);
     else span.textContent = token;
     const start = starts[index++];
     if (start !== cues[cues.length - 1]?.start) cues.push({ start, elements: [] });
