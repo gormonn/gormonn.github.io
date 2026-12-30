@@ -289,6 +289,59 @@ h2 svg { color: var(--peach); stroke-width: 2; }
 .intro .stanza:first-child, .stanza .current, .outro .stanza:last-child { color: var(--light); }
 .current .word { color: var(--peach); text-shadow: 0 0 26px #ffaf7c4a; }
 
+.noted { position: relative; }
+.noted button { position: absolute; inset: 0; height: 100%; }
+#note-ref {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  min-width: 0;
+  min-height: 0;
+  line-height: inherit;
+}
+#note-ref::after, #note::before {
+  content: "1";
+  font-size: .68em;
+  font-weight: 750;
+  line-height: 0;
+  vertical-align: super;
+  color: var(--peach);
+}
+#note-ref::after { margin-left: .14em; }
+#note-ref::before { content: ""; position: absolute; inset: -4px -3px; }
+#note-ref:hover { color: var(--peach); }
+#note {
+  margin: 1.6em 0 0;
+  padding: 1.1em 0 0;
+  border-top: 1px solid var(--line);
+  font-size: clamp(15px, .62em, 19px);
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: normal;
+  color: var(--muted);
+}
+#note::before { margin-right: .4em; }
+#note-dialog {
+  width: min(440px, 90vw);
+  padding: 20px 26px 28px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #192944;
+  color: var(--light);
+  box-shadow: 0 24px 80px #030b1e80;
+}
+#note-dialog::backdrop { background: #030b1ebd; backdrop-filter: blur(6px); }
+#note-dialog form { display: flex; justify-content: space-between; align-items: center; }
+#note-title {
+  display: block;
+  color: var(--peach);
+  text-transform: none;
+  font-size: 19px;
+  letter-spacing: normal;
+}
+#note-dialog button { margin-right: -10px; }
+#note-text { margin-top: 10px; font-size: 18px; line-height: 1.6; }
+
 #art {
   background: transparent;
   width: min(88vw, 84vh, 1000px);

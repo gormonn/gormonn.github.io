@@ -19,8 +19,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="cover.jpg">
   <link rel="apple-touch-icon" href="cover.jpg">
-  <link rel="stylesheet" href="song.css">
-  <script src="player.js?v=3" defer></script>
+  <link rel="stylesheet" href="song.css?v=4">
+  <script src="player.js?v=4" defer></script>
 </head>
 <body>
   <div class="page">
@@ -140,7 +140,7 @@
               <p data-times="81076 81656 81960 82446 82840" data-end="83413">Китай уже ждёт за окном,</p>
               <p data-times="85055 85251 85720 85897 86561" data-end="87399">А здесь по стеклу — холодок.</p>
               <p data-times="89061 89795 90383 91009" data-end="91773">Мелькнула мысль: ехать следом —</p>
-              <p data-times="91913 92350 93374 94279 94685 94685" data-end="95222">Но я <em>отпустил</em> её в срок.</p>
+              <p data-times="91913 92350 93374 94279 94685 94685" data-end="95222">Но я <a id="note-ref" href="#note" aria-label="отпустил, сноска 1">отпустил</a> её в срок.</p>
             </div>
             <div class="stanza">
               <p data-times="96214 96394 97315 98279" data-end="98759">Не надо ответов сейчас,</p>
@@ -163,6 +163,7 @@
               <p data-times="152852 154301 156319 156566 157005" data-end="158177">Подошёл я в эту зиму.</p>
               <p data-times="160852 161371 162324 163364 164766" data-end="165934">Пусть праздник будет лёгким, светлым,</p>
               <p data-times="168685 168795 169151 172800 173092" data-end="173651">А всё хорошее — в тебе.</p>
+              <aside id="note" role="doc-footnote" aria-label="Сноска 1">В действительности, мне очень грустно тебя упускать. Но твои границы для меня важнее.</aside>
             </div>
           </div>
         </div>
@@ -173,6 +174,15 @@
     <form method="dialog">
       <button aria-label="Закрыть обложку"><img src="cover.jpg" alt="Крыло самолёта на закате"></button>
     </form>
+  </dialog>
+  <dialog id="note-dialog" aria-labelledby="note-title" aria-describedby="note-text">
+    <form method="dialog">
+      <h2 id="note-title"><sup>1</sup> отпустил</h2>
+      <button aria-label="Закрыть сноску">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </form>
+    <p id="note-text"></p>
   </dialog>
   <div id="notice" role="status"></div>
 </body>

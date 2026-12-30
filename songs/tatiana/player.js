@@ -48,7 +48,7 @@ function seek(seconds) {
 
 const verses = Array.from(lines.querySelectorAll('p'), row => {
   const starts = row.dataset.times.split(' ').map(Number);
-  const emphasis = row.querySelector('em');
+  const reference = row.querySelector('#note-ref');
   const button = document.createElement('button');
   button.type = 'button';
   const cues = [];
@@ -59,7 +59,7 @@ const verses = Array.from(lines.querySelectorAll('p'), row => {
       continue;
     }
     const span = document.createElement('span');
-    if (emphasis?.textContent === token) span.append(emphasis);
+    if (reference?.textContent === token) span.append(reference);
     else span.textContent = token;
     const start = starts[index++];
     if (start !== cues[cues.length - 1]?.start) cues.push({ start, elements: [] });
@@ -70,7 +70,13 @@ const verses = Array.from(lines.querySelectorAll('p'), row => {
     seek(starts[0] / 1000);
     if (audio.paused) start();
   });
-  row.replaceChildren(button);
+  if (reference) {
+    button.setAttribute('aria-label', button.textContent);
+    row.classList.add('noted');
+    row.replaceChildren(...button.childNodes, button);
+  } else {
+    row.replaceChildren(button);
+  }
   return { element: row, start: starts[0], end: Number(row.dataset.end), cues };
 });
 
@@ -188,7 +194,7 @@ scrollBox.addEventListener('keydown', event => {
   }
 });
 document.addEventListener('keydown', event => {
-  if (event.altKey || event.ctrlKey || event.metaKey || byId('art').open) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || document.querySelector('dialog[open]')) return;
   if (event.code === 'Space' && !event.target.closest('button, a')) {
     event.preventDefault();
     if (!event.repeat) togglePlayback();
@@ -204,6 +210,17 @@ byId('cover').addEventListener('click', event => {
   art.showModal();
 });
 art.addEventListener('click', () => art.close());
+
+const noteDialog = byId('note-dialog');
+byId('note-ref').addEventListener('click', event => {
+  if (!noteDialog.showModal || event.metaKey || event.ctrlKey) return;
+  event.preventDefault();
+  byId('note-text').textContent = byId('note').textContent;
+  noteDialog.showModal();
+});
+noteDialog.addEventListener('click', event => {
+  if (event.target === noteDialog) noteDialog.close();
+});
 
 const share = byId('share');
 share.hidden = !navigator.share && !navigator.clipboard;
